@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Draw 10,000 things</title>
+</head>
+
+<script>
+    "use strict";
+    const canvasWidth = 650, canvasHeight = 650;
+    let ctx;
+    let n = 0;
+    const fps = 60;
+
+    window.onload = init;
+
+    function init(){
+        ctx = canvas.getContext("2d");
+        canvas.width = canvasWidth;
+        canvas.height = canvasHeight;
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+        loop();
+    }
+
+    function loop(){
+        setTimeout(loop, 1000 / fps);
+        let color = `hsl(${n/5 % 361},100%,50%)`;
+        drawCircle(ctx,getRandomInt(0, 640),getRandomInt(0, 640),2,color);
+        n++;
+    }
+    function drawCircle(ctx, x, y, radius, color) {
+            ctx.save();
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+         const getRandomInt = (min, max) => {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+</script>
+<body>
+    <canvas id="canvas"></canvas>
+</body>
+</html>
